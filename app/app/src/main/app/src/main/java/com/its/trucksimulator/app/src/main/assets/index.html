@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITS INDIAN TRUCK SIMULATOR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font-family:Arial;background:#87ceeb}
+#sky{height:38vh;background:linear-gradient(#168bd0,#d9f3ff)}
+#road{height:62vh;background:#444;position:relative}
+#road:before{content:"";position:absolute;left:50%;height:100%;border-left:5px dashed white}
+#truck{position:absolute;bottom:30px;left:45%;width:75px}
+.cabin{height:65px;background:#e52d27;border:4px solid #222;border-radius:9px}
+.body{height:48px;background:#263238;border:4px solid #111}
+.wheels{height:18px;background:#111;margin-top:3px;border-radius:8px}
+#info{position:absolute;top:10px;left:10px;background:#111;color:white;padding:10px;border-radius:6px}
+#controls{position:absolute;bottom:12px;width:100%;display:flex;justify-content:space-around}
+button{padding:13px 16px;background:#222;color:white;border:0;border-radius:8px;font-size:15px}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<div id="road">
+<div id="truck">
+<div class="cabin"></div>
+<div class="body"></div>
+<div class="wheels"></div>
+</div>
+</div>
+<div id="info">ITS INDIAN TRUCK SIMULATOR<br>Speed: <span id="speed">0</span> km/h</div>
+<div id="controls">
+<button onclick="move(-1)">LEFT</button>
+<button onclick="accelerate()">ACCELERATE</button>
+<button onclick="brake()">BRAKE</button>
+<button onclick="move(1)">RIGHT</button>
+</div>
+<script>
+let speed=0,pos=45;
+function accelerate(){speed=Math.min(speed+5,100);update()}
+function brake(){speed=Math.max(speed-10,0);update()}
+function move(n){
+pos=Math.max(5,Math.min(85,pos+n*5));
+document.getElementById('truck').style.left=pos+'%';
+}
+function update(){
+document.getElementById('speed').innerText=speed;
+}
+</script>
+</body>
+</html>
